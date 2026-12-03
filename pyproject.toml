@@ -4,7 +4,7 @@ requires = [ "uv-build>=0.12,<0.13" ]
 
 [project]
 name = "geobench"
-version = "1.1.0"
+version = "1.1.1"
 description = "A benchmark designed to advance foundation models for Earth monitoring, tailored for remote sensing. It encompasses six classification and six segmentation tasks, curated for precision and model evaluation. The package also features a comprehensive evaluation methodology and showcases results from 20 established baseline models."
 readme = "README.md"
 keywords = [
@@ -54,6 +54,9 @@ dependencies = [
   # v1.0 data pickled Affine while it was a namedtuple; affine 3 rebuilt it on
   # attrs, and the stored payload silently reconstructs with no attributes set.
   "affine<3",
+  # Security floors for transitive requirements must also apply to pip installs.
+  "certifi>=2026.10.18",
+  "filelock>=4.2.1",
   "h5py>=3.10",
   "huggingface-hub>=0.19.3",
   "numpy>=1.26",
@@ -64,10 +67,14 @@ dependencies = [
 optional-dependencies.plot = [
   "matplotlib>=3.8",
   "pandas>=2",
+  "pillow>=13.0",
   "seaborn>=0.13",
 ]
 optional-dependencies.torch = [
+  "aiohttp>=3.14.4",
+  "multidict>=6.9.1",
   "pytorch-lightning>=2.1",
+  "setuptools>=84.1.0",
   "torch>=2.1",
 ]
 urls.Dataset = "https://huggingface.co/datasets/recursix/geo-bench-1.0"

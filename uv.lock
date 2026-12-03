@@ -931,10 +931,12 @@ http = [
 
 [[package]]
 name = "geobench"
-version = "1.1.0"
+version = "1.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "affine" },
+    { name = "certifi" },
+    { name = "filelock" },
     { name = "h5py" },
     { name = "huggingface-hub" },
     { name = "numpy" },
@@ -947,10 +949,14 @@ dependencies = [
 plot = [
     { name = "matplotlib" },
     { name = "pandas" },
+    { name = "pillow" },
     { name = "seaborn" },
 ]
 torch = [
+    { name = "aiohttp" },
+    { name = "multidict" },
     { name = "pytorch-lightning" },
+    { name = "setuptools" },
     { name = "torch" },
 ]
 
@@ -982,15 +988,21 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "affine", specifier = "<3" },
+    { name = "aiohttp", marker = "extra == 'torch'", specifier = ">=3.14.4" },
+    { name = "certifi", specifier = ">=2026.10.18" },
+    { name = "filelock", specifier = ">=4.2.1" },
     { name = "h5py", specifier = ">=3.10" },
     { name = "huggingface-hub", specifier = ">=0.19.3" },
     { name = "matplotlib", marker = "extra == 'plot'", specifier = ">=3.8" },
+    { name = "multidict", marker = "extra == 'torch'", specifier = ">=6.9.1" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "pandas", marker = "extra == 'plot'", specifier = ">=2" },
+    { name = "pillow", marker = "extra == 'plot'", specifier = ">=13.0" },
     { name = "pytorch-lightning", marker = "extra == 'torch'", specifier = ">=2.1" },
     { name = "rasterio", specifier = ">=1.3.9" },
     { name = "scipy", specifier = ">=1.11.2" },
     { name = "seaborn", marker = "extra == 'plot'", specifier = ">=0.13" },
+    { name = "setuptools", marker = "extra == 'torch'", specifier = ">=84.1.0" },
     { name = "torch", marker = "extra == 'torch'", specifier = ">=2.1" },
     { name = "tqdm", specifier = ">=4.65" },
 ]
